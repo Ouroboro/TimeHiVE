@@ -25,27 +25,27 @@ bibliography: paper.bib
 
 TimeHiVE by @Bos2025 is an R package designed for hierarchical moving-window statistical analysis of time series data. The package addresses a fundamental challenge in time series analysis: the selection of appropriate window sizes for moving-window calculations. Traditional moving-window approaches require users to specify a fixed window size, which can obscure important patterns if chosen inappropriately. TimeHiVE eliminates this constraint by systematically computing statistics across all possible window sizes, enabling researchers to explore the full spectrum of temporal patterns in their data.
 
-The package provides implementations for both single time series analysis (including means, trends, and custom statistics) and coupled time series analysis (including Pearson and Mann-Kendall correlations). TimeHiVE features Mann-Kendall statistics algorithms with O(n log n) time complexity, parallel computation capabilities for unix-based systems, and customisable visualization tools. These features make it particularly valuable for environmental and climate research, where understanding phenomena across multiple timescales is essential.
+The package provides implementations for both single time series analysis (including means, trends, and custom statistics) and coupled time series analysis (including Pearson and Mann-Kendall correlations). TimeHiVE features Mann-Kendall statistics algorithms with O(n log n) time complexity, parallel computation capabilities for Unix-based systems, and customisable visualisation tools. These features make it particularly valuable for environmental and climate research, where understanding phenomena across multiple timescales is essential.
 
 # Statement of need
 
-Moving-window statistical analysis is a fundamental technique in time series analysis, used to study the evolution of data over time in a dynamic and localized manner. This approach involves calculating statistics on subsets of consecutive data points that progressively move along the series. The technique helps identify localized trends, seasonality, and anomalies while reducing the impact of random fluctuations, highlighting meaningful patterns.
+Moving-window statistical analysis is a fundamental technique in time series analysis, used to study the evolution of data over time in a dynamic and localised manner. This approach involves calculating statistics on subsets of consecutive data points that progressively move along the series. The technique helps identify localised trends, seasonality, and anomalies while reducing the impact of random fluctuations, highlighting meaningful patterns.
 
 The challenge of selecting an optimal window size is well-documented in time series literature. A window that is too large may obscure important details, while one that is too narrow may be overly sensitive to noise. This problem is particularly relevant in climate science, where researchers need to examine phenomena across multiple timescales. Previous work by Brunetti and colleagues [@Bru2006; @Bru2009] demonstrated the value of hierarchical moving-window approaches for climate data analysis, but implementation required custom code.
 
 TimeHiVE makes this analytical approach accessible to a broader research community by providing a well-documented, efficient implementation in R. The package offers several advantages over existing solutions:
 
 1. It eliminates the need for *a priori* window size selection
-2. It provides optimized implementations of common statistical tests
+2. It provides optimised implementations of common statistical tests
 3. It supports both single and coupled time series analysis
-4. It offers flexible visualization capabilities
+4. It offers flexible visualisation capabilities
 5. It allows for custom statistical functions through its extensible architecture
 
 The package is particularly valuable for environmental researchers, climate scientists, and anyone working with temporal data where patterns may manifest across different timescales. By providing a comprehensive toolkit for hierarchical moving-window analysis, TimeHiVE enables more thorough exploratory data analysis and more robust pattern detection in time series data.
 
-TimeHiVE implements two main analytical functions: `TH_single()` for single time series analysis and `TH_coupled()` for analyzing relationships between two time series. Additionally, the `TH_tweak()` function allows users to implement custom statistical functions, making the package extensible to specialized analytical needs.
+TimeHiVE implements two main analytical functions: `TH_single()` for single time series analysis and `TH_coupled()` for analysing relationships between two time series. Additionally, the `TH_tweak()` function allows users to implement custom statistical functions, making the package extensible to specialised analytical needs.
 
-The package includes comprehensive visualization functions (`TH_plots()`, `TH_plotc()`, and `TH_plott()`) that generate heatmap-style representations of results, with time on the x-axis and window size on the y-axis. This visualization approach, inspired by Brunetti et al. [@Bru2006; @Bru2009], enables intuitive interpretation of patterns across timescales. A recent application has been carried out on precipitation time series derived from FAIR datasets provided by the eLTER Research Infrastructure
+The package includes comprehensive visualisation functions (`TH_plots()`, `TH_plotc()`, and `TH_plott()`) that generate heatmap-style representations of results, with time on the x-axis and window size on the y-axis. This visualisation approach, inspired by Brunetti et al. [@Bru2006; @Bru2009], enables intuitive interpretation of patterns across timescales. A recent application has been carried out on precipitation time series derived from FAIR datasets provided by the eLTER Research Infrastructure
 [eLTER-RI](https://elter-ri.eu/), offering a first example of their potential to support preliminary data exploration and quality assessment within eLTER [@Bos2025b].
 
 # State of the field
@@ -66,13 +66,13 @@ TimeHiVE has been adopted for pre‑analysis data exploration within the eLTER R
 
 # Usage examples
 
-In this section we give a visual example for a single time series and a visual example for coupled time series
+In this section, we give a visual example for a single time series and a visual example for coupled time series.
 
 ![Original Time Series](figures/Fig1.png)
-*Figure 1: Different Moving Average vs Original Syntetic Time Series. Color scale on y-axis is meant only to match colors in Fig. 2*
+*Figure 1: Different Moving Averages vs. Original Synthetic Time Series. The colour scale on y-axis is meant only to match colours in Fig. 2.*
 
 ![TimeHiVE Moving Average](figures/Fig2.png)
-*Figure 2: Representation of all the possible moving averages for the Original Syntetic Time Series, moving average analyses represented in Fig. 1 are highlighted with comments on the results.*
+*Figure 2: Representation of all possible moving averages for the original synthetic time series. The moving-average analyses represented in Fig. 1 are highlighted with comments on the results.*
 
 ![Original Coupled Series](figures/Fig3.png)
 *Figure 3: Representation of two Time Series positively correlated for short periods but negatively correlated for long periods. The series are built as: `TS1 = 40 + 2*sin(t/2) - t/20 - rand(-2/3, 2/3)` and `TS2 = 15 + 2*sin(t/2) + t/7 - rand(-2/3, 2/3)`. The sine component creates short-term positive correlation, while the `t/n` terms drive long-term negative correlation.*
@@ -86,7 +86,7 @@ TimeHiVE adopts a **hierarchical moving‑window** design: instead of a single w
 
 ## Key design choices
 
-1. **Incremental computation** – For mean and variance, windows are updated in ($O(1)$) by adding one new observation and removing the oldest. Mann‑Kendall (MK) trend and correlation use $O(N \log N)$ algorithms [@Kni1966; @Chr2005] based on precomputed ranks.
+1. **Incremental computation** – For mean and variance, windows are updated in $O(1)$ by adding one new observation and removing the oldest. Mann‑Kendall (MK) trend and correlation use $O(N \log N)$ algorithms [@Kni1966; @Chr2005] based on precomputed ranks.
 
 2. **Parallel execution** – On Unix‑like systems, `parallel::mclapply()` distributes work across window sizes, scaling almost linearly with CPU cores. Windows systems fall back to sequential execution.
 
@@ -106,6 +106,6 @@ The authors used DeepSeek to assess code consistency and identify redundancies d
 
 # Acknowledgements
 
-This work has been partially funded from the Horizon Europe eLTER EnRich project Grant Agreement No. 101131751 (DOI: 10.3030/101131751)
+This work has been partially funded from the Horizon Europe eLTER EnRich project, Grant Agreement No. 101131751 (DOI: 10.3030/101131751).
 
 # References
